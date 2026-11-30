@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c121a">
+    <title>MotorGuard | Motor health</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="MotorGuard dashboard home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Motor<span class="brand-accent">Guard</span></span>
+        </a>
+        <div class="header-actions">
+          <div class="connection"><span id="connection-dot" class="dot"></span><span id="connection-label">Connecting to device</span></div>
+          <button id="settings-toggle" class="settings-toggle" type="button">API settings</button>
+        </div>
+      </header>
+
+      <section id="api-settings" class="api-settings card" hidden>
+        <div>
+          <p class="eyebrow">DATA CONNECTION</p>
+          <h2>Connect your dashboard</h2>
+          <p class="settings-description">Enter the HTTPS base URL of your MotorGuard API. This address is stored only in this browser.</p>
+        </div>
+        <form id="api-form" class="api-form">
+          <label for="api-url">API base URL</label>
+          <div class="api-form-row">
+            <input id="api-url" name="api-url" type="url" placeholder="https://your-api.example.com" autocomplete="url" required>
+            <button type="submit">Save connection</button>
+          </div>
+          <p id="api-error" class="api-error" role="status"></p>
+        </form>
+      </section>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">MOTOR MONITORING / OVERVIEW</p>
+          <h1>Motor health</h1>
+          <p class="subheading">Simulate a motor condition and run the decision tree on the ESP32.</p>
+        </div>
+        <div class="updated">LAST READING <strong id="last-seen">Waiting for data</strong></div>
+      </section>
+
+      <section class="card simulation-card" aria-labelledby="simulation-title">
+        <div>
+          <p class="eyebrow">ESP32 DEMO</p>
+          <h2 id="simulation-title">Simulate motor condition</h2>
+          <p class="settings-description">Send a representative dataset for the selected category to the ESP32.</p>
+        </div>
+        <form id="simulation-form" class="simulation-form">
+          <label for="simulation-category">Condition</label>
+          <div class="simulation-form-row">
+            <select id="simulation-category" name="category">
+              <option value="NORMAL" selected>Actual readings</option>
+              <option value="OVERCURRENT">OVERCURRENT</option>
+              <option value="UNBALANCE">UNBALANCE</option>
+              <option value="OVERHEAT">OVERHEAT</option>
+            </select>
+            <button type="submit">Send to ESP32</button>
+          </div>
+          <p id="simulation-message" class="simulation-message" role="status">Current condition: Actual readings (default)</p>
+        </form>
+      </section>
+
+      <section class="metrics" aria-label="Live motor readings">
+        <article class="card health-card">
+          <div class="card-heading"><span class="metric-icon health-icon" aria-hidden="true">↗</span><span>MOTOR HEALTH</span><span class="live-pill">LIVE</span></div>
+          <div id="health-value" class="metric-value health-value">Waiting</div>
+          <p id="health-detail" class="metric-note">Waiting for the first 32 vibration readings.</p>
+        </article>
+        <article class="card">
+          <div class="card-heading"><span class="metric-icon current-icon" aria-hidden="true">ϟ</span><span>MOTOR CURRENT</span></div>
+          <div class="metric-value"><span id="current-value">--</span><span class="unit">A</span></div>
+          <p class="metric-note">Selected demo feature value</p>
+        </article>
+        <article class="card">
+          <div class="card-heading"><span class="metric-icon temp-icon" aria-hidden="true">°</span><span>TEMPERATURE</span></div>
+          <div class="metric-value"><span id="temperature-value">--</span><span class="unit">°C</span></div>
+          <p class="metric-note">Selected demo feature value</p>
+        </article>
+      </section>
+
+      <section class="card chart-card">
+        <div class="chart-heading">
+          <div><p class="eyebrow">SENSOR TELEMETRY</p><h2>Vibration readings</h2></div>
+          <div class="axis-legend"><span><i class="legend-dot ax"></i>AX</span><span><i class="legend-dot ay"></i>AY</span><span><i class="legend-dot az"></i>AZ</span></div>
+        </div>
+        <div class="chart-wrap"><canvas id="vibration-chart" aria-label="Recent accelerometer readings" role="img"></canvas><p id="chart-empty" class="chart-empty">Simulation sends aggregate features; no raw axis telemetry is collected.</p></div>
+        <div class="chart-footer"><span>ACCELEROMETER RAW COUNTS</span><span id="sample-count">0 samples</span></div>
+      </section>
+
+      <aside class="notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p><strong>Simulation only.</strong> The dashboard sends representative feature rows from the training data. The ESP32 runs the decision tree on those dummy values; it does not read live sensors or provide a validated motor diagnosis.</p>
+      </aside>
+      <footer>MotorGuard <span>·</span> ESP32 telemetry dashboard</footer>
+    </main>
+  </body>
+</html>

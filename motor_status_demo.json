@@ -1,0 +1,38 @@
+{
+  "NORMAL": {
+    "vib_rms": 9.06,
+    "vib_mean": 9.06,
+    "vib_std": 0.14,
+    "current_rms": 0.22,
+    "current_mean": 0.19,
+    "current_std": 0.11,
+    "temp_C": 30.94
+  },
+  "OVERCURRENT": {
+    "vib_rms": 8.91,
+    "vib_mean": 8.9,
+    "vib_std": 0.22,
+    "current_rms": 0.27,
+    "current_mean": 0.23,
+    "current_std": 0.15,
+    "temp_C": 36.94
+  },
+  "OVERHEAT": {
+    "vib_rms": 9.08,
+    "vib_mean": 9.08,
+    "vib_std": 0.24,
+    "current_rms": 0.23,
+    "current_mean": 0.2,
+    "current_std": 0.12,
+    "temp_C": 60.02
+  },
+  "UNBALANCE": {
+    "vib_rms": 8.84,
+    "vib_mean": 8.83,
+    "vib_std": 0.33,
+    "current_rms": 0.24,
+    "current_mean": 0.19,
+    "current_std": 0.13,
+    "temp_C": 38.75
+  }
+}
