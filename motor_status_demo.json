@@ -6,7 +6,7 @@
     "current_rms": 0.22,
     "current_mean": 0.19,
     "current_std": 0.11,
-    "temp_C": 30.94
+    "temp_C": 21.94
   },
   "OVERCURRENT": {
     "vib_rms": 8.91,
@@ -15,7 +15,7 @@
     "current_rms": 0.27,
     "current_mean": 0.23,
     "current_std": 0.15,
-    "temp_C": 36.94
+    "temp_C": 22.94
   },
   "OVERHEAT": {
     "vib_rms": 9.08,
@@ -33,6 +33,6 @@
     "current_rms": 0.24,
     "current_mean": 0.19,
     "current_std": 0.13,
-    "temp_C": 38.75
+    "temp_C": 38.22
   }
 }
