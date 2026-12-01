@@ -1,6 +1,6 @@
 # MotorGuard dashboard
 
-The static dashboard in `web/` displays motor status and telemetry. Its
+The static dashboard in `web/` displays motor health, current, and temperature. Its
 simulation control sends the selected category's representative feature data
 to the API; the ESP32 fetches that data, runs the exported decision tree
 on-device, and reports the prediction. `NORMAL` is selected by default. This
@@ -73,7 +73,5 @@ with the ESP32's port. Copy `include/secrets.h.example` to
 `/api/readings`, matching ingestion token, and trusted root CA certificate.
 Choose a category in the dashboard and click **Send to ESP32**. The device
 polls for the selected feature data, predicts locally, and posts the result.
-It does not read physical sensors. Since the CSV has aggregate features rather
-than raw accelerometer axes, the dashboard's vibration chart remains empty in
-simulation mode. The legacy binary model header `include/motor_health_model.h`
-is not used by this demo firmware.
+It does not read physical sensors. The legacy binary model header
+`include/motor_health_model.h` is not used by this demo firmware.

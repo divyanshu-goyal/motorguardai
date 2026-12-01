@@ -1,13 +1,8 @@
-const canvas = document.getElementById("vibration-chart");
-const context = canvas.getContext("2d");
-const colors = ["#b6f36b", "#62c5ff", "#ff9c6e"];
-const axisNames = ["ax", "ay", "az"];
 const apiSettings = document.getElementById("api-settings");
 const apiForm = document.getElementById("api-form");
 const apiInput = document.getElementById("api-url");
 const simulationForm = document.getElementById("simulation-form");
 const simulationCategory = document.getElementById("simulation-category");
-let readings = [];
 let simulationSelectionDirty = false;
 
 function simulationLabel(category) {
@@ -26,62 +21,6 @@ function getApiBase() {
 function setConnectionLabel(label) {
   document.getElementById("connection-dot").classList.remove("online");
   document.getElementById("connection-label").textContent = label;
-}
-
-function resizeCanvas() {
-  const scale = window.devicePixelRatio || 1;
-  const bounds = canvas.getBoundingClientRect();
-  canvas.width = Math.round(bounds.width * scale);
-  canvas.height = Math.round(bounds.height * scale);
-  context.setTransform(scale, 0, 0, scale, 0, 0);
-  drawChart();
-}
-
-function drawChart() {
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  context.clearRect(0, 0, width, height);
-  if (!readings.length) return;
-
-  const values = readings.flatMap((reading) => axisNames.map((axis) => reading[axis]));
-  const minimum = Math.min(...values);
-  const maximum = Math.max(...values);
-  const padding = { top: 12, right: 8, bottom: 14, left: 44 };
-  const plotWidth = width - padding.left - padding.right;
-  const plotHeight = height - padding.top - padding.bottom;
-  const span = Math.max(maximum - minimum, 1);
-  const midpoint = (maximum + minimum) / 2;
-  const range = Math.max(span, Math.abs(midpoint) * 0.04, 100);
-  const low = midpoint - range / 2;
-  const high = midpoint + range / 2;
-
-  context.font = "10px DM Mono, monospace";
-  context.textAlign = "right";
-  context.textBaseline = "middle";
-  context.strokeStyle = "#293541";
-  context.fillStyle = "#718191";
-  for (let tick = 0; tick <= 4; tick += 1) {
-    const y = padding.top + (plotHeight * tick) / 4;
-    const label = Math.round(high - ((high - low) * tick) / 4);
-    context.beginPath();
-    context.moveTo(padding.left, y);
-    context.lineTo(width - padding.right, y);
-    context.stroke();
-    context.fillText(String(label), padding.left - 8, y);
-  }
-
-  axisNames.forEach((axis, axisIndex) => {
-    context.beginPath();
-    context.lineWidth = 1.7;
-    context.strokeStyle = colors[axisIndex];
-    readings.forEach((reading, index) => {
-      const x = padding.left + (plotWidth * index) / Math.max(readings.length - 1, 1);
-      const y = padding.top + ((high - reading[axis]) / (high - low)) * plotHeight;
-      if (index === 0) context.moveTo(x, y);
-      else context.lineTo(x, y);
-    });
-    context.stroke();
-  });
 }
 
 function formatTime(value) {
@@ -111,10 +50,6 @@ function showStatus(data) {
       `Selected condition: ${simulationLabel(data.simulation.category)}`;
   }
 
-  readings = data.readings.slice(-120);
-  document.getElementById("chart-empty").hidden = readings.length > 0;
-  document.getElementById("sample-count").textContent = `${data.readings.length} samples`;
-  drawChart();
 }
 
 async function refresh() {
@@ -200,7 +135,5 @@ simulationCategory.addEventListener("change", () => {
 
 apiInput.value = getApiBase();
 apiSettings.hidden = Boolean(getApiBase());
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
 refresh();
 window.setInterval(refresh, 1500);

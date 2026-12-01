@@ -71,27 +71,16 @@
         <article class="card health-card">
           <div class="card-heading"><span class="metric-icon health-icon" aria-hidden="true">↗</span><span>MOTOR HEALTH</span><span class="live-pill">LIVE</span></div>
           <div id="health-value" class="metric-value health-value">Waiting</div>
-          <p id="health-detail" class="metric-note">Waiting for the first 32 vibration readings.</p>
+          <p id="health-detail" class="metric-note">Waiting for ESP32 prediction.</p>
         </article>
         <article class="card">
           <div class="card-heading"><span class="metric-icon current-icon" aria-hidden="true">ϟ</span><span>MOTOR CURRENT</span></div>
           <div class="metric-value"><span id="current-value">--</span><span class="unit">A</span></div>
-          <p class="metric-note">Selected demo feature value</p>
         </article>
         <article class="card">
           <div class="card-heading"><span class="metric-icon temp-icon" aria-hidden="true">°</span><span>TEMPERATURE</span></div>
           <div class="metric-value"><span id="temperature-value">--</span><span class="unit">°C</span></div>
-          <p class="metric-note">Selected demo feature value</p>
         </article>
-      </section>
-
-      <section class="card chart-card">
-        <div class="chart-heading">
-          <div><p class="eyebrow">SENSOR TELEMETRY</p><h2>Vibration readings</h2></div>
-          <div class="axis-legend"><span><i class="legend-dot ax"></i>AX</span><span><i class="legend-dot ay"></i>AY</span><span><i class="legend-dot az"></i>AZ</span></div>
-        </div>
-        <div class="chart-wrap"><canvas id="vibration-chart" aria-label="Recent accelerometer readings" role="img"></canvas><p id="chart-empty" class="chart-empty">Simulation sends aggregate features; no raw axis telemetry is collected.</p></div>
-        <div class="chart-footer"><span>ACCELEROMETER RAW COUNTS</span><span id="sample-count">0 samples</span></div>
       </section>
 
       <aside class="notice">
